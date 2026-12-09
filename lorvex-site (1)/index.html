@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorvex – Coming Soon</title>
+<meta name="description" content="Lorvex hosts Fortnite Tokens. Coming soon – follow us on Discord, X and TikTok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0802; --bg2:#1c1204; --gold:#facc15; --gold-hi:#fde047; --amber:#f59e0b;
+  --text:#f6efdc; --muted:#b9ab8a; --line:rgba(250,204,21,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Barlow',system-ui,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:
+   radial-gradient(circle at 0% 0%,rgba(253,224,71,.55),rgba(245,158,11,.22) 30%,transparent 60%),
+   radial-gradient(circle at 100% 0%,rgba(250,204,21,.5),rgba(245,158,11,.2) 30%,transparent 60%),
+   radial-gradient(circle at 50% 55%,var(--bg2),var(--bg) 70%)}
+.bg span{position:absolute;left:50%;top:50%;width:260vw;transform:translate(-50%,-50%) rotate(-18deg);
+  font-family:'Anton',Impact,sans-serif;font-size:clamp(7rem,16vw,15rem);line-height:1;letter-spacing:.04em;
+  color:#fff;opacity:.05;white-space:normal;text-align:center;word-spacing:.3em}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 25%,var(--bg) 100%)}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(16px,4vw,48px);position:relative;z-index:2;flex-wrap:wrap}
+.accounts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--gold);
+  background:var(--gold);color:#1a1203;font:600 17px 'Barlow',sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--gold-hi)}
+.btn.ghost{background:transparent;color:var(--gold-hi)}
+.btn.ghost:hover{background:var(--gold);color:#1a1203}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.user{display:none;align-items:center;gap:12px;padding:4px 14px 4px 4px;border:2px solid var(--line);border-radius:999px}
+.user img{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold)}
+.user .ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a1203}
+.user .ico svg{width:20px;height:20px;fill:currentColor}
+.user button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:15px;padding:8px 4px}
+.social{display:flex;gap:10px}
+.social a{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);color:var(--gold-hi);transition:border-color .15s,background .15s}
+.social a:hover{border-color:var(--gold);background:rgba(250,204,21,.12)}
+.social svg{width:22px;height:22px;fill:currentColor}
+
+.notice{display:none;max-width:980px;margin:0 auto 8px;padding:12px 18px;border:2px solid var(--gold);border-radius:10px;background:rgba(250,204,21,.1);text-align:center}
+.notice.err{border-color:#f87171;background:rgba(248,113,113,.12)}
+
+.hero{min-height:calc(100vh - 140px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 16px 60px}
+.mark{width:clamp(84px,12vw,140px);filter:drop-shadow(0 0 22px rgba(250,204,21,.55));margin-bottom:8px}
+.big{margin:0;font-family:'Anton',Impact,sans-serif;font-weight:400;line-height:.88;text-transform:uppercase;
+  font-size:clamp(5rem,24vw,26rem);letter-spacing:.01em;color:var(--gold);
+  text-shadow:0 0 60px rgba(250,204,21,.35),10px 10px 0 #b45309}
+.sub{max-width:36ch;margin:28px auto 0;font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--text)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+
+main section{max-width:980px;margin:0 auto;padding:80px clamp(16px,4vw,48px)}
+h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(2rem,5vw,3.4rem);margin:0 0 28px;color:var(--gold)}
+.row{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:1.25rem;color:var(--gold-hi)}
+.row p{margin:0;color:var(--muted);max-width:60ch}
+.row a{color:var(--gold-hi)}
+footer{padding:40px 16px 60px;text-align:center;color:var(--muted);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-bottom:14px}
+footer nav a{color:var(--gold-hi)}
+.login-short{display:none}
+@media (max-width:640px){.row{grid-template-columns:1fr}.login-label{display:none}.login-short{display:inline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ===== Extra: Effekte ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.mark{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.big{animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 110px rgba(250,204,21,.6),10px 10px 0 #b45309}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.stats{display:none;gap:10px;margin-top:22px;font-size:16px;color:var(--text)}
+.stats.on{display:inline-flex;align-items:center;gap:12px;padding:8px 18px;border:2px solid var(--line);border-radius:999px;background:rgba(0,0,0,.35)}
+.stats i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.ticker{overflow:hidden;border-block:2px solid var(--gold);background:var(--gold);color:#1a1203;transform:rotate(-1.2deg);margin:0 -2vw}
+.ticker div{display:flex;width:max-content;animation:tick 28s linear infinite;font-family:'Anton',Impact,sans-serif;font-size:1.6rem;letter-spacing:.06em;padding:10px 0}
+.ticker span{padding:0 22px;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{position:relative;padding:26px 22px;border:2px solid var(--line);border-radius:16px;background:rgba(20,12,2,.7);overflow:hidden;transition:transform .2s,border-color .2s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(250,204,21,.22),transparent 70%);opacity:0;transition:opacity .2s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card:hover::before{opacity:1}
+.card h3{position:relative;margin:10px 0 8px;font-size:1.25rem;color:var(--gold-hi)}
+.card p{position:relative;margin:0;color:var(--muted)}
+.card .ic{position:relative;font-size:2rem}
+.steps{counter-reset:s;display:grid;gap:16px}
+.step{display:flex;gap:20px;align-items:center;padding:20px 22px;border:2px solid var(--line);border-radius:16px;background:rgba(20,12,2,.6)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:'Anton',Impact,sans-serif;font-size:3rem;line-height:1;color:var(--gold);min-width:2.2ch;text-shadow:4px 4px 0 #b45309}
+.step h3{margin:0 0 2px;color:var(--gold-hi);font-size:1.2rem}.step p{margin:0;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:1.15rem;color:var(--gold-hi);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted);max-width:62ch}
+.final{text-align:center}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mark,.big,.ticker div,.stats i{animation:none!important}.rv{opacity:1;transform:none}#fx{display:none}}
+
+.btn.play{font-size:22px;min-height:60px;padding:0 38px;animation:pbtn 2s ease-in-out infinite}
+@keyframes pbtn{50%{box-shadow:0 0 34px rgba(250,204,21,.7)}}
+.role{font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:var(--gold);color:#1a1203;padding:2px 8px;border-radius:99px}
+#play{display:none;max-width:900px;margin:0 auto;padding:8px clamp(16px,4vw,32px) 80px}
+body.show-play #play{display:block}
+body.show-play main,body.show-play .notice,body.show-play #legal{display:none!important}
+#play a{color:var(--gold-hi)} #play .btn{color:#1a1203} #play .btn.ghost{color:var(--gold-hi)} #play .btn:hover{color:var(--gold-hi)} #play .btn.ghost:hover{color:#1a1203}
+#play .back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--gold);border-radius:10px;color:var(--gold-hi);text-decoration:none;font-weight:600;margin-bottom:20px}
+#play .back:hover{background:var(--gold);color:#1a1203}
+#play h1{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.4rem);color:var(--gold);margin:0 0 14px}
+#play h2{font-size:1.25rem;color:var(--gold-hi);margin:0 0 10px}
+.ptabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.ptabs button{min-height:46px;padding:0 22px;background:transparent;color:var(--muted);border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;font:600 17px 'Barlow',sans-serif;cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--gold);color:#1a1203;border-color:var(--gold)}
+.pcard{border:2px solid var(--line);border-radius:16px;background:rgba(20,12,2,.7);padding:20px;margin-bottom:16px}
+.pcard.hl{border-color:var(--gold)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:15px}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.modes button{min-width:92px;min-height:56px;font:400 1.7rem 'Anton',Impact,sans-serif;background:transparent;color:var(--gold-hi);border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--gold);color:#1a1203;border-color:var(--gold)}
+#play input,#play select{min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:#140c02;color:var(--text);font:inherit;max-width:100%}
+.prow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.muted{color:var(--muted)} .members{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.pill{padding:2px 12px;border:1px solid var(--line);border-radius:99px;font-size:15px}
+#play .link{width:100%;font-size:14px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;text-align:center}
+.vs b{font-family:'Anton',Impact,sans-serif;font-size:1.5rem;color:var(--gold)}
+.msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:#7f1d1d;border:2px solid #f87171;display:none;max-width:90vw;z-index:9}
+#play label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--muted)}
+#play h3{margin:0 0 6px;font-size:1.15rem;color:var(--gold-hi)}
+.pill button{background:none;border:0;color:inherit;cursor:pointer;margin-left:6px;font:inherit}
+.pill.cap{border-color:var(--gold);color:var(--gold-hi)}
+.btn.danger{border-color:#f87171;color:#fca5a5!important;background:transparent}
+.btn.danger:hover{background:#7f1d1d;color:#fff!important}
+/* Arena */
+#play{max-width:1200px}
+#play .phero{position:relative;overflow:hidden;border:2px solid var(--gold);border-radius:24px;padding:clamp(22px,4vw,44px);margin-bottom:22px;background:radial-gradient(900px 300px at 85% -20%,rgba(250,204,21,.3),transparent 60%),linear-gradient(135deg,#2a1a04,#120a02);box-shadow:0 0 60px rgba(250,204,21,.15)}
+#play .phero h1{font-size:clamp(2.6rem,8vw,5.5rem);line-height:1;margin:6px 0 18px;text-shadow:0 0 30px rgba(250,204,21,.45);word-break:break-word}
+.kick{letter-spacing:.3em;font-size:13px;color:var(--amber);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.35)}
+.tile b{display:block;font:400 2.2rem 'Anton',Impact,sans-serif;color:var(--gold-hi);line-height:1.2}
+.tile.sm b{font-size:1.15rem;padding:9px 0}
+.tile span{font-size:14px;color:var(--muted)}
+#play .ptabs{gap:10px;border:0;margin-bottom:22px}
+#play .ptabs button{min-height:54px;padding:0 24px;border:2px solid var(--line);border-radius:14px;font-size:18px;transition:.2s}
+#play .ptabs button:hover{border-color:var(--gold);color:var(--gold-hi);transform:translateY(-2px)}
+#play .ptabs button[aria-selected=true]{color:#1a1203;box-shadow:0 0 26px rgba(250,204,21,.4)}
+#play .pcard{border-radius:20px;padding:clamp(18px,3vw,28px);transition:transform .2s,border-color .2s,box-shadow .2s}
+#play .pcard:hover{border-color:var(--gold);box-shadow:0 8px 34px rgba(250,204,21,.12)}
+@media (prefers-reduced-motion:no-preference){@keyframes pin{from{opacity:0;transform:translateY(12px)}}#play .pcard,#play .tile{animation:pin .4s both}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.grid2 .pcard,.tgrid .pcard{margin:0}
+.modes{gap:16px}
+.modes button{flex:1 1 180px;min-height:150px;font-size:3.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;transition:.2s}
+.modes button small{font:600 15px 'Barlow',sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:6px;opacity:.8}
+.modes button:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 30px rgba(250,204,21,.2)}
+.teamname{font:400 clamp(2rem,5vw,3.6rem) 'Anton',Impact,sans-serif;color:var(--gold);margin:0;word-break:break-word}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.slot{flex:1 1 130px;min-height:64px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:14px;color:var(--muted);padding:6px 10px;text-align:center}
+.slot.on{border-style:solid;border-color:var(--gold);background:rgba(250,204,21,.1);color:var(--gold-hi);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.invite{width:100%;font-size:14px}
+.who{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
+.who:hover{color:var(--gold-hi)}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+#play .modal .pcard{max-width:460px;width:100%;margin:0;background:#1c1204}
+.pav{width:96px;height:96px;border-radius:50%;border:3px solid var(--gold)}
+.wbox{max-width:460px;width:100%;border:2px solid var(--gold);border-radius:20px;background:#1c1204;padding:24px;color:var(--text)}
+.wbox h2{margin:0 0 10px;color:var(--gold-hi);font-size:1.5rem}
+.wbox .btn{color:#1a1203}.wbox .btn.ghost{color:var(--gold-hi)}.wbox .btn.ghost:hover{color:#1a1203}
+/* Rechtliches (Ansicht innerhalb der Seite) */
+#legal{display:none;max-width:860px;margin:0 auto;padding:8px clamp(16px,4vw,32px) 80px}
+body.show-legal #legal{display:block}
+body.show-legal main,body.show-legal .notice{display:none!important}
+#legal .back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--gold);border-radius:10px;color:var(--gold-hi);text-decoration:none;font-weight:600;margin-bottom:20px}
+#legal .back:hover{background:var(--gold);color:#1a1203}
+#legal h1{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);color:var(--gold);margin:0 0 20px}
+#legal h2{font-size:1.35rem;color:var(--gold-hi);margin:32px 0 8px}
+#legal p,#legal li{color:var(--muted)}
+#legal p{margin:0 0 12px}
+#legal ul{padding-left:22px;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{min-height:46px;padding:0 20px;background:transparent;color:var(--muted);border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;font:600 17px 'Barlow',sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{color:#1a1203;background:var(--gold);border-color:var(--gold)}
+.tabs button:hover:not([aria-selected="true"]){color:var(--gold-hi);border-color:var(--line)}
+[role=tabpanel]{padding-top:8px}
+[role=tabpanel][hidden]{display:none}
+.todo{background:rgba(250,204,21,.18);color:var(--gold-hi);padding:0 6px;border-radius:4px}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0;background:rgba(0,0,0,.25)}
+/* ===== Design v2 ===== */
+::selection{background:var(--gold);color:#1a1203}
+html{scroll-padding-top:180px}
+html{scrollbar-color:#5a4410 #0c0802}
+header{position:sticky;top:0;z-index:6;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(12,8,2,.88),rgba(12,8,2,.5));border-bottom:1px solid rgba(250,204,21,.14)}
+.btn{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,#eab308);box-shadow:0 6px 18px rgba(250,204,21,.22),inset 0 1px 0 rgba(255,255,255,.5);border-width:1px;border-radius:12px}
+.btn:hover{box-shadow:0 0 0 1px var(--gold)}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
+.btn.ghost{box-shadow:none}
+.user{border-width:1px;background:rgba(255,255,255,.04)}
+.notice{border-radius:14px;margin:12px auto 0}
+.notice.go{cursor:pointer;border-color:var(--gold);animation:pbtn 2s infinite}
+main section h2::after{content:"";display:block;width:70px;height:4px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card,.step{border-width:1px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(18,11,2,.75);backdrop-filter:blur(6px)}
+.card .ic{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(250,204,21,.12);border:1px solid var(--line)}
+footer{border-top:1px solid rgba(250,204,21,.14);margin-top:30px}
+.fine{font-size:14px;margin-top:18px}
+/* Arena layout: tabs on the left, Profile at the bottom */
+#play{max-width:1280px}
+.arena{display:grid;grid-template-columns:272px minmax(0,1fr);gap:26px;align-items:start}
+.side{position:sticky;top:96px;display:flex;flex-direction:column;height:calc(100vh - 120px);min-height:480px;padding:14px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(46,30,6,.8),rgba(14,9,2,.9));backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.side-user{display:flex;align-items:center;gap:12px;padding:8px 8px 16px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.side-user b{display:block;line-height:1.2;word-break:break-word}
+.side-user span{font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+.pav.sm{width:46px;height:46px;border-width:2px;flex:none}
+#play .ptabs{flex:1;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;margin:0;border:0}
+#play .ptabs .grow{flex:1}
+#play .ptabs button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--muted);font:600 17px 'Barlow',sans-serif;text-align:left;position:relative;box-shadow:none;transform:none;transition:background .2s,color .2s,border-color .2s}
+#play .ptabs button:hover{background:rgba(250,204,21,.08);border-color:var(--line);color:var(--gold-hi);transform:none}
+#play .ptabs button[aria-selected=true]{background:linear-gradient(90deg,var(--gold-hi),var(--amber));color:#1a1203;border-color:transparent;box-shadow:0 8px 24px rgba(250,204,21,.3)}
+#play .ptabs .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#play .ptabs .lk{display:none;margin-left:auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#play .ptabs button.locked{opacity:.55}
+#play .ptabs button.locked .lk{display:block}
+#play .ptabs button.todo::after{content:"";position:absolute;right:16px;width:10px;height:10px;border-radius:50%;background:#f87171;animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(248,113,113,.7)}100%{box-shadow:0 0 0 12px rgba(248,113,113,0)}}
+#play .ptabs button[data-t=prof]{border-top:1px solid var(--line);border-radius:15px;margin-top:6px}
+.pmain{min-width:0}
+#play .pcard{border-width:1px;border-color:rgba(250,204,21,.2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(18,11,2,.75);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#play .pcard.hl{border-color:rgba(250,204,21,.6)}
+#play .phero{border-width:1px;border-radius:26px}
+#play input,#play select{border-width:1px;background:rgba(0,0,0,.4)}
+#play input:focus,#play select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(250,204,21,.22)}
+#play .modes button{border-width:1px;background:rgba(255,255,255,.03)}
+.tile.ok b{color:#86efac}.tile.warn b{color:#fca5a5}
+.chip{display:inline-flex;align-items:center;padding:3px 12px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:#86efac;border-color:rgba(134,239,172,.5);background:rgba(34,197,94,.12)}
+.acct .logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none}
+.acct .logo svg{width:28px;height:28px;fill:currentColor}
+.acct.twitch .logo{background:#9146ff;color:#fff}
+.acct.epic .logo{background:#fff;color:#111}
+.acct.on{border-color:rgba(134,239,172,.45)!important}
+.onboard{position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:24px;padding:clamp(20px,3vw,30px);margin-bottom:18px;background:radial-gradient(640px 220px at 0 0,rgba(250,204,21,.3),transparent 70%),rgba(26,16,3,.92);animation:pbtn 2.4s ease-in-out infinite}
+.onboard h2{margin:6px 0 8px;font-size:clamp(1.6rem,4vw,2.3rem)}
+.msg{background:#1c1204;border:1px solid var(--gold);color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media (max-width:900px){
+  .arena{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;min-height:0;padding:10px;min-width:0;overflow:hidden}
+  .side-user{display:none}
+  #play .ptabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  #play .ptabs button{width:auto;flex:none;white-space:nowrap}
+  #play .ptabs .grow{display:none}
+  #play .ptabs button[data-t=prof]{margin:0;border-top:1px solid transparent}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true"><span>LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX LORVEX</span></div>
+
+<header>
+  <div class="accounts">
+    <!-- Discord -->
+    <button class="btn" id="loginBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.5a14 14 0 0 1 4.2 2 15 15 0 0 0-14.6 0 14 14 0 0 1 4.2-2L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a20 20 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l1.3 2.1a20 20 0 0 0 6-3c.4-5.2-.6-9.6-3.8-13.6ZM8.7 15.3c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Zm6.6 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.5-2.2 2.5Z"/></svg>
+      <span class="login-label">Sign in with Discord</span><span class="login-short">Discord</span>
+    </button>
+    <div class="user" id="user">
+      <img id="avatar" alt="" width="38" height="38">
+      <strong id="uname"></strong>
+      <button type="button" id="logoutBtn">Sign out</button>
+    </div>
+  </div>
+
+  <nav class="social" aria-label="Social networks">
+    <a href="https://discord.gg/Uh6ps4PZNh" target="_blank" rel="noopener" aria-label="Discord">
+      <svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.5a14 14 0 0 1 4.2 2 15 15 0 0 0-14.6 0 14 14 0 0 1 4.2-2L8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9 0 13.5.3 18a20 20 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l1.3 2.1a20 20 0 0 0 6-3c.4-5.2-.6-9.6-3.8-13.6Z"/></svg></a>
+    <a href="https://x.com/lorvexgg" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9.1L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 18h1.9L6.8 4.2H4.8L17 20.3Z"/></svg></a>
+    <a href="https://www.tiktok.com/@lorvex.gg" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M16.6 2h-3.2v13.4a2.9 2.9 0 1 1-2-2.8V9.3a6.1 6.1 0 1 0 5.2 6V8.9a7.3 7.3 0 0 0 4.3 1.4V7.1a4.3 4.3 0 0 1-4.3-4.3V2Z"/></svg></a>
+  </nav>
+</header>
+
+<div class="notice" id="notice" role="status"></div>
+
+<main>
+  <div class="hero">
+    <svg class="mark" viewBox="240 100 420 610" role="img" aria-label="Lorvex Logo">
+      <polygon points="450,170 625,270 625,470 450,570 275,470 275,270" fill="#140c02" stroke="#facc15" stroke-width="16" stroke-linejoin="round"/>
+      <polygon points="450,115 490,160 450,205 410,160" fill="#fde047" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="250,255 300,225 300,290" fill="#facc15"/><polygon points="650,255 600,225 600,290" fill="#facc15"/>
+      <polygon points="320,610 450,700 580,610 540,610 450,665 360,610" fill="#facc15"/>
+      <polygon points="402,300 460,290 460,415 575,415 565,475 392,485" fill="#b45309" transform="translate(16,16)"/>
+      <polygon points="402,300 460,290 460,415 575,415 565,475 392,485" fill="#facc15"/>
+    </svg>
+    <h1 class="big">Coming<br>Soon</h1>
+    <p class="sub">Lorvex hosts Fortnite Tokens. Launch is getting closer – join our Discord so you don’t miss anything.</p>
+    <div class="stats" id="stats" role="status"><i></i><span id="statsTxt"></span></div>
+    <div class="cta">
+      <button class="btn play" id="playBtn" type="button">▶ PLAY NOW</button>
+      <a class="btn ghost" href="https://discord.gg/Uh6ps4PZNh" target="_blank" rel="noopener">Join Discord</a>
+      <a class="btn ghost" href="#infos">Learn more</a>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div><span>FAIR RULES ✦</span><span>CLEAR PROCEDURES ✦</span><span>VERIFIABLE RESULTS ✦</span><span>FORTNITE TOKENS ✦</span><span>JOIN THE DISCORD ✦</span> <span>FAIR RULES ✦</span><span>CLEAR PROCEDURES ✦</span><span>VERIFIABLE RESULTS ✦</span><span>FORTNITE TOKENS ✦</span><span>JOIN THE DISCORD ✦</span></div></div>
+
+  <section id="infos">
+    <h2 class="rv">What to expect</h2>
+    <div class="grid">
+      <div class="card rv"><div class="ic">🏆</div><h3>Fortnite Tokens</h3><p>We host Fortnite Tokens for the community: fair rules and clear procedures.</p></div>
+      <div class="card rv"><div class="ic">📊</div><h3>Verifiable results</h3><p>Results you can follow and verify, no guesswork.</p></div>
+      <div class="card rv"><div class="ic">🔗</div><h3>Connect your accounts</h3><p>Sign in with Discord, then link Epic Games (required to play) and Twitch in your profile. See our <a href="#datenschutz">Privacy Policy</a>.</p></div>
+      <div class="card rv"><div class="ic">💬</div><h3>Community first</h3><p>Get announcements first on our Discord and ask the team anything. <a href="https://discord.gg/Uh6ps4PZNh" target="_blank" rel="noopener">Join now</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="rv">How it works</h2>
+    <div class="steps">
+      <div class="step rv"><div><h3>Join our Discord</h3><p>All announcements land there first.</p></div></div>
+      <div class="step rv"><div><h3>Sign in &amp; connect Epic</h3><p>Sign in with Discord, then link your Epic Games account in your profile. It’s required to play.</p></div></div>
+      <div class="step rv"><div><h3>Sign up and play</h3><p>Register for a Token on Discord and show what you’ve got.</p></div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="rv">FAQ</h2>
+    <details class="rv"><summary>When does Lorvex launch?</summary><p>Soon. The exact date will be announced on our Discord first.</p></details>
+    <details class="rv"><summary>Do you see my Discord password?</summary><p>No. You sign in on Discord’s own page. We only receive your display name, ID and avatar.</p></details>
+    <details class="rv"><summary>How do I stay updated?</summary><p>Join our Discord and follow us on X (@lorvexgg) and TikTok (@lorvex.gg).</p></details>
+    <details class="rv"><summary>Is Lorvex affiliated with Epic Games?</summary><p>No. Lorvex is an independent community project and is not endorsed by Epic Games.</p></details>
+  </section>
+
+  <section class="final">
+    <h2 class="rv">Don’t miss the start</h2>
+    <p class="rv" style="color:var(--muted);margin:0 0 24px">Be there when the first Token goes live.</p>
+    <a class="btn rv" href="https://discord.gg/Uh6ps4PZNh" target="_blank" rel="noopener">Join Discord</a>
+  </section>
+</main>
+
+<section id="legal" aria-label="Legal">
+  <a class="back" href="#" id="legalBack">← Back to home</a>
+  <h1>Legal</h1>
+  <div class="tabs" role="tablist" aria-label="Legal information">
+    <button role="tab" id="t-impressum" aria-controls="impressum" aria-selected="true">Imprint</button>
+    <button role="tab" id="t-datenschutz" aria-controls="datenschutz" aria-selected="false" tabindex="-1">Privacy Policy</button>
+    <button role="tab" id="t-nutzung" aria-controls="nutzung" aria-selected="false" tabindex="-1">Terms</button>
+  </div>
+
+  <!-- ===== IMPRINT ===== -->
+  <div role="tabpanel" id="impressum" aria-labelledby="t-impressum">
+    <h2>Information pursuant to § 5 DDG</h2>
+    <p>Maxi Makowski | Lorvex<br>
+       Utrechter Str. 3<br>
+       28259 Bremen<br>
+       Germany</p>
+
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:lorvex.gg@gmx.de">lorvex.gg@gmx.de</a></p>
+    <p>In addition to email, you can reach us on our <a href="https://discord.gg/Uh6ps4PZNh" target="_blank" rel="noopener">Discord server</a>.</p>
+
+    <h2>Responsible for content (§ 18 (2) MStV)</h2>
+    <p>Maxi Makowski, address as above</p>
+
+    <h2>Dispute resolution</h2>
+    <p>We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p>
+
+    <h2>Liability for content and links</h2>
+    <p>We create the content of this website with care, but we cannot guarantee that it is correct, complete or up to date. The operators of external sites we link to (e.g. Discord, X, TikTok) are solely responsible for their content.</p>
+
+    <h2>Trademarks and disclaimer</h2>
+    <p>Lorvex is an independent community project. It is not affiliated with Epic Games, Inc. and is not supported, sponsored or operated by Epic Games, Discord, X or TikTok. “Fortnite” and “Epic Games” are registered trademarks of Epic Games, Inc. All other trademarks belong to their respective owners.</p>
+  </div>
+
+  <!-- ===== PRIVACY ===== -->
+  <div role="tabpanel" id="datenschutz" aria-labelledby="t-datenschutz" hidden>
+    <h2>1. Controller</h2>
+    <p>The controller is the operator named in the Imprint. Contact: <a href="mailto:lorvex.gg@gmx.de">lorvex.gg@gmx.de</a></p>
+
+    <h2>2. Hosting and server log files (Netlify)</h2>
+    <p>This website is hosted by Netlify, Inc. (USA). When you visit it, Netlify processes technically necessary data (IP address, date and time, requested page, browser information) to deliver the site and keep it secure. Legal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and stable operation). A data processing agreement is in place with Netlify; transfers to the USA rely on the EU-US Data Privacy Framework or Standard Contractual Clauses.</p>
+
+    <h2>3. Sign-in with Discord</h2>
+    <p>If you sign in with Discord, Discord Inc. redirects you to grant access. We request the “identify” and “guilds.join” scopes and receive your Discord ID, display name and avatar. This data is stored in your browser (localStorage, key “lorvex_discord”) to show your name and to unlock the member area. Once, right after your first sign-in, your temporary access token is sent to our serverless function (Netlify), which uses it only to add you to our Discord server and to send you a welcome direct message through our bot; we do not store the token or your data on our server. Legal basis: Art. 6(1)(a) GDPR (consent by clicking “Sign in”). “Sign out” deletes it. More about Discord: <a href="https://discord.com/privacy" target="_blank" rel="noopener">discord.com/privacy</a>.</p>
+
+    <h2>4. Connecting Epic Games and Twitch</h2>
+    <p>In your profile you can link an Epic Games account (required to play) and a Twitch account (optional). For Twitch, Twitch Interactive, Inc. redirects you to grant access without any additional permissions; we receive your Twitch ID and username. For Epic Games, Epic Games International, S.à r.l. redirects you to sign in; we never receive your password. Our serverless function (Netlify) exchanges the authorisation code for your Epic account ID and display name (scope “basic_profile”) and passes them straight back to your browser; it does not store them. Both names are saved in your browser (localStorage, key “lorvex_db”) as part of your profile and are visible to your team members. Legal basis: Art. 6(1)(a) GDPR. You can disconnect at any time in your profile. More: <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener">twitch.tv/p/legal/privacy-notice</a>, <a href="https://www.epicgames.com/site/privacypolicy" target="_blank" rel="noopener">epicgames.com/site/privacypolicy</a>.</p>
+
+    <h2>5. Cookies and local storage</h2>
+    <p>We use no cookies. We only use browser storage that is technically necessary or triggered by you: “lorvex_discord” (localStorage, your Discord profile), “lorvex_db” (localStorage, your profile, linked accounts, teams and tournaments), “lorvex_welcomed_…” (localStorage, remembers the welcome message) and, during sign-in or linking, “dstate”, “tstate”, “estate” and “dafter” (sessionStorage, protect the process against forgery and remember where to return). We use no tracking or advertising technologies. Legal basis: § 25(2) TDDDG and Art. 6(1)(a)/(f) GDPR.</p>
+
+    <h2>6. Fonts (Google Fonts)</h2>
+    <p>This site loads the fonts “Anton” and “Barlow” from Google Fonts. When you visit, your browser connects to servers of Google Ireland Limited / Google LLC, which receive your IP address. Legal basis: Art. 6(1)(f) GDPR (consistent, appealing presentation). More: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+
+    <h2>7. External links</h2>
+    <p>When you visit our start page, your browser requests the public member count of our Discord server from Discord’s servers (Art. 6(1)(f) GDPR); Discord receives your IP address in the process. When you click links to Discord, X or TikTok you leave our site. The privacy notices of those providers apply to their data processing.</p>
+
+    <h2>8. Your rights</h2>
+    <p>You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and objection (Art. 21 GDPR). You can withdraw consent at any time with effect for the future. Please write to the email address above.</p>
+    <p>You can also lodge a complaint with a supervisory authority, e.g. the State Commissioner for Data Protection and Freedom of Information of the Free Hanseatic City of Bremen (LfDI Bremen), <a href="https://www.datenschutz.bremen.de" target="_blank" rel="noopener">datenschutz.bremen.de</a>.</p>
+
+    <h2>9. Age</h2>
+    <p>Signing in with Discord is only permitted for people who meet the age limits of that service. Anyone under 16 needs the consent of a parent or guardian.</p>
+  </div>
+
+  <!-- ===== TERMS ===== -->
+  <div role="tabpanel" id="nutzung" aria-labelledby="t-nutzung" hidden>
+    <h2>1. Who we are</h2>
+    <p>Lorvex organises and hosts Fortnite Tokens for the community. The organiser is the operator named in the Imprint.</p>
+
+    <h2>2. Participation</h2>
+    <ul>
+      <li>You can take part if you meet the required minimum age, own an Epic Games account and can be reached via Discord.</li>
+      <li>One account per person. Account sharing, smurfing and multiple sign-ups are prohibited.</li>
+      <li>The information you provide when signing up must be truthful.</li>
+    </ul>
+
+    <h2>3. Fair play</h2>
+    <p>Cheating, exploits, collusion to favour individuals, stream sniping and insults are prohibited. In case of violations we may warn or disqualify participants and exclude them from future Tokens. On request, the team will explain its decisions.</p>
+
+    <h2>4. Rules per Token</h2>
+    <p>Mode, schedule, scoring and prizes, if any, are announced on our Discord before each Token. Those rules apply in addition to these Terms.</p>
+
+    <h2>5. Fortnite rules</h2>
+    <p>The terms and policies of Epic Games also apply. Lorvex is not authorised or endorsed by Epic Games.</p>
+
+    <h2>6. Liability</h2>
+    <p>We are fully liable for intent and gross negligence and for injury to life, body or health. In cases of slight negligence we are only liable for breach of essential contractual obligations, limited to foreseeable damage. We are not responsible for technical outages at Epic Games, Discord or the internet.</p>
+
+    <h2>7. Changes</h2>
+    <p>We may change these Terms. The current version is always available on this page. Last updated: December 9, 2026</p>
+  </div>
+</section>
+
+<section id="play" aria-label="Play">
+  <a class="back" href="#" id="playBack">← Back to home</a>
+  <div id="pjoin" hidden></div>
+  <div id="pdeny" class="pcard" hidden>
+    <h1 id="pdenyH">Staff only</h1>
+    <p id="pdenyTxt"></p>
+    <div class="prow"><button class="btn" id="pdenyLogin" type="button">Sign in with Discord</button></div>
+  </div>
+  <div id="papp" hidden>
+    <div class="arena">
+      <aside class="side">
+        <div class="side-user" id="sideUser"></div>
+        <nav class="ptabs" role="tablist" aria-label="Arena" aria-orientation="vertical">
+        <button role="tab" data-t="mm" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Matchmaking</span><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg></button>
+        <button role="tab" data-t="teams" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.3 4.5 2.2 4.5 5.3"/></svg><span>Teams</span><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg></button>
+        <button role="tab" data-t="team" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/></svg><span>My Team</span><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg></button>
+        <button role="tab" data-t="tour" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/></svg><span>Tournaments</span><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg></button>
+        <span class="grow"></span>
+        <button role="tab" data-t="prof" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Profile</span></button>
+        </nav>
+      </aside>
+      <div class="pmain">
+        <div id="phero" class="phero"></div>
+        <div id="p-mm">
+          <div class="pcard"><h2>Pick a mode</h2>
+            <div class="modes"><button type="button" aria-pressed="true">1v1<small>Duel</small></button><button type="button" aria-pressed="false">2v2<small>Duos</small></button><button type="button" aria-pressed="false">3v3<small>Trios</small></button></div>
+            <p class="muted">Matchmaking opens soon. Announcements will be posted on our Discord.</p></div>
+        </div>
+        <div id="p-teams" hidden></div>
+        <div id="p-team" hidden></div>
+        <div id="p-tour" hidden></div>
+        <div id="p-prof" hidden></div>
+        <p class="muted fine">Teams, tournaments and profiles are currently stored in this browser only (no server yet).</p>
+      </div>
+    </div>
+    <div class="msg" id="ptoast" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <nav aria-label="Legal">
+    <a href="#impressum">Imprint</a>
+    <a href="#datenschutz">Privacy Policy</a>
+    <a href="#nutzung">Terms</a>
+  </nav>
+  © <span id="year"></span> Lorvex. Not affiliated with or endorsed by Epic Games.
+</footer>
+
+<script>
+/* ===== Discord sign-in (browser only) =====
+   Staff = Discord user IDs. NOTE: without a server this only controls what the page SHOWS.
+   Don't put anything secret behind it. */
+const DISCORD_CLIENT_ID = '1579989193306935316';
+const STAFF = {
+  owner:     ['1488091352804888626', '1151162408807698594'],
+  admin:     [],
+  developer: []
+};
+const REDIRECT_URI = location.origin + location.pathname;
+const KEY = 'lorvex_discord';
+/* Twitch linking: create an app at https://dev.twitch.tv/console, add REDIRECT_URI as OAuth redirect and paste the Client ID here */
+const TWITCH_CLIENT_ID = '';
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+let ME = null;
+const roleOf = id => STAFF.owner.includes(id) ? 'owner' : STAFF.admin.includes(id) ? 'admin' : STAFF.developer.includes(id) ? 'developer' : null;
+function note(t, err, go){ const n = $('notice'); n.textContent = t; n.className = 'notice' + (err ? ' err' : '') + (go ? ' go' : ''); n.style.display = 'block'; n.onclick = go ? () => { location.hash = go; } : null; scrollTo({top:0,behavior:'smooth'}); }
+function login(after){
+  const state = crypto.getRandomValues(new Uint32Array(4)).join('-');
+  try{ sessionStorage.setItem('dstate', state); after ? sessionStorage.setItem('dafter', after) : sessionStorage.removeItem('dafter'); }catch(_){}
+  const p = new URLSearchParams({client_id:DISCORD_CLIENT_ID,response_type:'token',redirect_uri:REDIRECT_URI,scope:'identify guilds.join',state});
+  location.href = 'https://discord.com/oauth2/authorize?' + p;
+}
+function showUser(u){
+  ME = {id:u.id, name:u.global_name || u.username, avatar:u.avatar, role:roleOf(u.id)};
+  $('loginBtn').style.display = 'none';
+  $('user').style.display = 'flex';
+  const n = $('uname'); n.textContent = ME.name + ' ';
+  if(ME.role){ const b = document.createElement('span'); b.className = 'role'; b.textContent = ME.role; n.append(b); }
+  $('avatar').src = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=96` : 'https://cdn.discordapp.com/embed/avatars/0.png';
+}
+async function welcome(token, user){
+  const k = 'lorvex_welcomed_' + user.id;
+  try{ if(localStorage.getItem(k)) return; }catch(_){}
+  let d = null;
+  try{
+    const r = await fetch('/.netlify/functions/welcome',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token})});
+    if(r.ok) d = await r.json();
+  }catch(_){}
+  try{ localStorage.setItem(k,'1'); }catch(_){}
+  const name = user.global_name || user.username;
+  const close = () => ov.remove();
+  const ov = document.createElement('div'); ov.className = 'modal';
+  ov.addEventListener('click', e => { if(e.target === ov) close(); });
+  const box = document.createElement('div'); box.className = 'wbox'; box.setAttribute('role','dialog');
+  box.innerHTML = '<h2></h2><p id="wtxt"></p><p class="muted">Welcome! Please follow all rules and be respectful to everyone.</p><div class="prow"><a class="btn" target="_blank" rel="noopener" href="https://discord.gg/Uh6ps4PZNh"></a><button class="btn ghost" type="button">Close</button></div>';
+  box.querySelector('h2').textContent = '👋 Welcome, ' + name + '!';
+  box.querySelector('#wtxt').textContent = (d && d.joined)
+    ? 'You joined our Discord server' + (d.dm ? ' – check your DMs.' : '.') + ' Please follow all rules.'
+    : 'Great to have you here! Please follow all rules and be respectful to everyone.';
+  box.querySelector('a').textContent = (d && d.joined) ? 'Open Discord' : 'Join our Discord';
+  box.querySelector('button').addEventListener('click', close);
+  ov.append(box); document.body.append(ov);
+}
+/* ----- Linking Epic / Twitch (state-checked return values) ----- */
+function connect(kind){
+  const st = crypto.getRandomValues(new Uint32Array(4)).join('-');
+  try{ sessionStorage.setItem(kind === 'twitch' ? 'tstate' : 'estate', st); }catch(_){}
+  if(kind === 'twitch'){
+    location.href = 'https://id.twitch.tv/oauth2/authorize?' + new URLSearchParams({client_id:TWITCH_CLIENT_ID,redirect_uri:REDIRECT_URI,response_type:'token',state:st});
+  } else location.href = '/.netlify/functions/epic?a=login&state=' + encodeURIComponent(st);
+}
+function readLink(h){
+  const st = h.get('state'); if(!st) return null;
+  let kind = null;
+  try{ kind = st === sessionStorage.getItem('tstate') ? 'twitch' : st === sessionStorage.getItem('estate') ? 'epic' : null; }catch(_){}
+  if(!kind) return null;
+  try{ sessionStorage.removeItem(kind === 'twitch' ? 'tstate' : 'estate'); }catch(_){}
+  history.replaceState(null,'',location.pathname + location.search + '#play');
+  const ok = kind === 'twitch' ? h.get('access_token') : h.get('epic_id');
+  if(!ok){ note('Connecting your account didn’t work. Please try again.', true); return {kind:'fail'}; }
+  return kind === 'twitch' ? {kind, token:h.get('access_token')} : {kind, id:h.get('epic_id'), name:h.get('epic_name') || 'Epic player'};
+}
+async function applyLink(l){
+  try{
+    if(l.kind === 'twitch'){
+      const r = await fetch('https://api.twitch.tv/helix/users',{headers:{Authorization:'Bearer '+l.token,'Client-Id':TWITCH_CLIENT_ID}});
+      if(!r.ok) throw new Error('twitch');
+      const u = (await r.json()).data[0];
+      window.arenaLink('twitch', u.id, u.login);
+    } else window.arenaLink('epic', l.id, l.name);
+  }catch(_){ note('Connecting your account didn’t work. Please try again.', true); }
+}
+async function initDiscord(){
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const link = readLink(hash);
+  const token = link ? null : hash.get('access_token');
+  try{
+    if(token){
+      if(hash.get('state') !== sessionStorage.getItem('dstate')) throw new Error('state');
+      const r = await fetch('https://discord.com/api/users/@me',{headers:{Authorization:'Bearer '+token}});
+      if(!r.ok) throw new Error('token');
+      const user = await r.json();
+      localStorage.setItem(KEY, JSON.stringify({user, exp: Date.now() + (+hash.get('expires_in')||0)*1000}));
+      const after = sessionStorage.getItem('dafter');
+      sessionStorage.removeItem('dstate'); sessionStorage.removeItem('dafter');
+      history.replaceState(null,'',location.pathname + location.search + (after ? '#' + after : ''));
+      showUser(user);
+      // New here? Send people with access straight to their profile to connect Epic.
+      if(hasAccess() && !epicOk() && !location.hash.startsWith('#join=')) history.replaceState(null,'',location.pathname + location.search + '#play');
+      legalRoute(); welcome(token, user);
+      return;
+    }
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(saved && saved.exp > Date.now()) showUser(saved.user);
+    if(link && link.kind !== 'fail'){ if(ME) await applyLink(link); else note('Please sign in with Discord, then connect your account again.', true); }
+    legalRoute();
+    if(ME && !link && !location.hash && hasAccess() && !epicOk()) note('Connect your Epic Games account in your profile to start playing →', false, 'play');
+  }catch(e){ try{localStorage.removeItem(KEY)}catch(_){} note('Discord sign-in didn’t work. Please try again.', true); history.replaceState(null,'',location.pathname + location.search); }
+}
+$('loginBtn').addEventListener('click',()=>login());
+$('logoutBtn').addEventListener('click',()=>{
+  try{localStorage.removeItem(KEY)}catch(_){}
+  ME = null; $('user').style.display = 'none'; $('loginBtn').style.display = ''; legalRoute();
+});
+$('playBtn').addEventListener('click',()=>{
+  if(!ME) return note('Please sign in with Discord first.', true);
+  if(!hasAccess()) return note('PLAY NOW is currently only available to admins, owners, developers and invited team members.', true);
+  location.hash = 'play';
+});
+
+/* ===== Play area (static view) ===== */
+(function(){
+  window.playOpen = () => {
+    const ok = !!(ME && hasAccess());
+    $('pdeny').hidden = ok; $('papp').hidden = !ok;
+    $('pdenyTxt').textContent = ME ? 'PLAY NOW is currently only available to admins, owners and developers.' : 'Please sign in with Discord to continue.';
+    $('pdenyLogin').hidden = !!ME;
+  };
+  $('pdenyLogin').addEventListener('click', () => login(location.hash.slice(1) || 'play'));
+  document.querySelectorAll('#play .ptabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.t)));
+  document.querySelectorAll('#play .modes button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#play .modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  $('playBack').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); legalRoute(); });
+})();
+
+/* ===== Rechtliches: Ansicht per #impressum / #datenschutz / #nutzung ===== */
+const LEGAL = ['impressum','datenschutz','nutzung'];
+const ltabs = [...document.querySelectorAll('#legal [role=tab]')];
+function legalRoute(){
+  const name = location.hash.slice(1);
+  const isPlay = name === 'play' || name.startsWith('join=');
+  document.body.classList.toggle('show-play', isPlay);
+  if(isPlay){ document.body.classList.remove('show-legal'); window.scrollTo(0,0); window.playOpen && window.playOpen(); return; }
+  const on = LEGAL.includes(name);
+  document.body.classList.toggle('show-legal', on);
+  if(!on) return;
+  ltabs.forEach(t=>{
+    const sel = t.id === 't-'+name;
+    t.setAttribute('aria-selected', sel);
+    t.tabIndex = sel ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !sel;
+  });
+  window.scrollTo(0,0);
+}
+ltabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>{ location.hash = t.id.slice(2); });
+  t.addEventListener('keydown',e=>{
+    const d = e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    if(!d) return;
+    const n = ltabs[(i+d+ltabs.length)%ltabs.length];
+    location.hash = n.id.slice(2); n.focus();
+  });
+});
+$('legalBack').addEventListener('click',e=>{
+  e.preventDefault();
+  history.pushState(null,'',location.pathname+location.search);
+  legalRoute();
+});
+window.addEventListener('hashchange',legalRoute);
+legalRoute();
+
+/* ===== Extras: Funken, Reveal, Karten-Glow, Discord-Zähler ===== */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Reveal beim Scrollen
+  const rv = document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)) rv.forEach(e=>e.classList.add('in'));
+  else { const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }),{threshold:.15});
+    rv.forEach((e,i)=>{ e.style.transitionDelay=(i%4)*80+'ms'; io.observe(e); }); }
+  // Glow, der der Maus folgt
+  document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); }));
+  // Aufsteigende Funken
+  const cv=$('fx'), cx=cv.getContext('2d'); if(!reduce){
+    let W,H,P=[]; const n=70;
+    const mk=(init)=>({x:Math.random()*W,y:init?Math.random()*H:H+10,r:Math.random()*2.2+.6,v:Math.random()*.7+.25,d:Math.random()*2-1,a:Math.random()*.6+.2});
+    const size=()=>{ const k=devicePixelRatio||1; W=innerWidth;H=innerHeight; cv.width=W*k;cv.height=H*k; cx.setTransform(k,0,0,k,0,0); };
+    size(); addEventListener('resize',size); for(let i=0;i<n;i++)P.push(mk(true));
+    (function loop(){ if(!document.hidden){ cx.clearRect(0,0,W,H);
+      P.forEach((p,i)=>{ p.y-=p.v; p.x+=Math.sin(p.y/40)*.4+p.d*.15; if(p.y<-10)P[i]=mk(false);
+        cx.beginPath(); cx.fillStyle='rgba(253,224,71,'+p.a+')'; cx.shadowColor='#facc15'; cx.shadowBlur=10; cx.arc(p.x,p.y,p.r,0,6.283); cx.fill(); }); }
+      requestAnimationFrame(loop); })();
+  }
+  // Live-Zahlen vom Discord-Server (öffentliche Invite-API; bei Fehler bleibt die Pille versteckt)
+  fetch('https://discord.com/api/v9/invites/Uh6ps4PZNh?with_counts=true').then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!d.approximate_member_count) return;
+    $('statsTxt').textContent = d.approximate_member_count.toLocaleString('en') + ' members · ' + (d.approximate_presence_count||0).toLocaleString('en') + ' online';
+    $('stats').classList.add('on');
+  }).catch(()=>{});
+})();
+
+/* ===== Arena: teams, invites, tournaments, profile (stored in this browser) ===== */
+(function(){
+const DBK='lorvex_db', EMPTY=()=>({teams:[],tours:[],profiles:{},guests:{}});
+let db; try{ db=Object.assign(EMPTY(),JSON.parse(localStorage.getItem(DBK)||'{}')); }catch(_){ db=EMPTY(); }
+db.teams.forEach(t=>{ t.invite=t.invite||uid(); t.tag=t.tag||''; });
+function save(){ if(ME&&hasAccess()) syncMe(); try{localStorage.setItem(DBK,JSON.stringify(db))}catch(_){} render(); }
+function uid(){ return Math.random().toString(36).slice(2,10); }
+function h(tag,props,...kids){ const e=document.createElement(tag);
+  for(const k in props||{}){ if(k==='on') for(const ev in props.on) e.addEventListener(ev,props.on[ev]); else if(k==='class') e.className=props[k]; else e[k]=props[k]; }
+  kids.flat().forEach(c=>c!=null&&c!==false&&e.append(c.nodeType?c:document.createTextNode(c))); return e; }
+let tt; function toast(t){ const m=$('ptoast'); m.textContent=t; m.style.display='block'; clearTimeout(tt); tt=setTimeout(()=>m.style.display='none',3500); }
+const staff=()=>!!(ME&&ME.role), isOwner=()=>!!(ME&&ME.role==='owner');
+window.hasAccess=()=>!!(ME&&(ME.role||db.guests[ME.id]));
+const prof=()=>db.profiles[ME.id]||{}, myName=()=>prof().name||ME.name;
+const epicOk=()=>!!(ME&&prof().epicId); window.epicOk=epicOk;
+const fmt=t=>new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
+const btn=(t,fn,cls)=>h('button',{type:'button',class:'btn sm '+(cls||''),on:{click:fn}},t);
+const isIn=t=>t.members.some(m=>m.id===ME.id);
+const snap=()=>{ const p=prof(); return {id:ME.id,name:myName(),av:ME.avatar||'',bio:p.bio||'',twitch:p.twitch||'',epic:p.epic||''}; };
+const meMember=()=>snap();
+function syncMe(){ const s=snap(); db.teams.forEach(t=>t.members.forEach((m,i)=>{ if(m.id===ME.id) t.members[i]=s; })); }
+const who=m=>h('button',{type:'button',class:'who',title:'View profile',on:{click:()=>showProfile(m)}},m.name);
+function showProfile(m){
+  const d=Object.assign({},m,m.id===ME.id?snap():{}), old=$('pmodal'); if(old) old.remove();
+  const av=/^[\w]+$/.test(d.av||'')?`https://cdn.discordapp.com/avatars/${d.id}/${d.av}.png?size=128`:'https://cdn.discordapp.com/embed/avatars/0.png';
+  const close=()=>{ const e=$('pmodal'); if(e) e.remove(); document.removeEventListener('keydown',esc); };
+  const esc=e=>{ if(e.key==='Escape') close(); };
+  const teams=db.teams.filter(t=>t.members.some(x=>x.id===d.id));
+  const tw=/^[A-Za-z0-9_]{3,25}$/.test(d.twitch||'');
+  const box=h('div',{class:'modal',id:'pmodal',on:{click:e=>{ if(e.target===e.currentTarget) close(); }}},
+    h('div',{class:'pcard hl',role:'dialog','aria-label':'Profile of '+d.name},
+      h('div',{class:'prow'},h('img',{class:'pav',src:av,alt:''}),h('div',{},h('h2',{style:'margin:0'},d.name),h('div',{class:'muted'},'Discord ID '+d.id))),
+      d.bio?h('p',{},d.bio):h('p',{class:'muted'},'No bio yet.'),
+      h('div',{class:'members'},
+        tw?h('span',{class:'pill'},'Twitch: ',h('a',{href:'https://twitch.tv/'+d.twitch,target:'_blank',rel:'noopener'},d.twitch)):null,
+        d.epic?h('span',{class:'pill'},'Epic: '+d.epic):null),
+      teams.length?h('p',{class:'muted'},'Teams: '+teams.map(t=>t.name).join(', ')):null,
+      h('div',{class:'prow'},d.id===ME.id?btn('Edit profile',()=>{close();showTab('prof');}):null,btn('Close',close,'ghost'))));
+  $('play').append(box); document.addEventListener('keydown',esc);
+}
+const visible=()=>staff()?db.teams:db.teams.filter(isIn);
+let curTeam=null, pendingTab=null;
+function showTab(t){ if(t!=='prof'&&!epicOk()){ toast('Connect your Epic Games account first to unlock this.'); t='prof'; } document.querySelectorAll('#play .ptabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));
+  ['mm','teams','team','tour','prof'].forEach(k=>$('p-'+k).hidden=k!==t); }
+window.showTab=showTab;
+function manage(t){ curTeam=t.id; renderTeam(); showTab('team'); scrollTo({top:0,behavior:'smooth'}); }
+
+/* ---- Invite links: the team data travels inside the link ---- */
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=t=>{ try{ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))); }catch(_){ return null; } };
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function inviteUrl(t){ const c=t.members.find(m=>m.id===t.captain)||{};
+  return location.origin+location.pathname+'#join='+enc({i:t.id,n:t.name,s:t.size,c:t.captain,cn:c.name||'',k:t.invite}); }
+function joinTok(){ const m=location.hash.match(/^#join=([\w-]+)$/), o=m&&dec(m[1]);
+  return o&&[2,3].includes(o.s)&&str(o.i,20)&&str(o.n,24)&&str(o.c,30)?{i:str(o.i,20),n:str(o.n,24),s:o.s,c:str(o.c,30),cn:str(o.cn,32),k:str(o.k,20)}:null; }
+function renderJoin(tok){ const box=$('pjoin'); box.replaceChildren();
+  if(!tok){ box.append(h('div',{class:'pcard'},h('h2',{},'Invalid invite'),h('p',{class:'muted'},'This invite link is broken or incomplete. Ask your captain for a new one.'),btn('Close',()=>{location.hash='play';}))); return; }
+  const have=db.teams.find(x=>x.id===tok.i), already=have&&isIn(have);
+  box.append(h('div',{class:'phero'},h('div',{class:'kick'},'TEAM INVITE'),h('h1',{},tok.n),
+    h('p',{class:'muted'},(tok.cn||'A player')+' invited you to a '+tok.s+'v'+tok.s+' team.'),
+    h('div',{class:'prow'},
+      already?btn('Open team',()=>{ curTeam=tok.i; pendingTab='team'; location.hash='play'; })
+             :btn('Join team',()=>accept(tok)),
+      btn('Not now',()=>{location.hash='play';},'ghost'))));
+}
+function accept(tok){
+  let t=db.teams.find(x=>x.id===tok.i);
+  if(t&&t.invite!==tok.k) return toast('This invite link is no longer valid.');
+  if(!t){ t={id:tok.i,name:tok.n,size:tok.s,tag:'',captain:tok.c,invite:tok.k,members:[{id:tok.c,name:tok.cn||'Captain'}]}; db.teams.push(t); }
+  if(!isIn(t)){ if(t.members.length>=t.size) return toast('This team is already full.'); t.members.push(meMember()); }
+  db.guests[ME.id]=db.guests[ME.id]||1; curTeam=t.id; pendingTab='team';
+  try{localStorage.setItem(DBK,JSON.stringify(db))}catch(_){}
+  if(location.hash==='#play') save(); else location.hash='play';
+}
+function copy(text,input){ const ok=()=>toast('Link copied!');
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok,()=>{input.select();document.execCommand('copy');ok();});
+  else { input.select(); document.execCommand('copy'); ok(); } }
+
+/* ---- Hero ---- */
+function renderHero(){ const up=db.tours.filter(t=>t.start>Date.now()).sort((a,b)=>a.start-b.start);
+  const tile=(v,l,c)=>h('div',{class:'tile '+(c||'')},h('b',{},v),h('span',{},l));
+  $('phero').replaceChildren(h('div',{class:'kick'},'WELCOME TO THE ARENA'),h('h1',{},myName()),
+    h('div',{class:'tiles'},tile(ME.role||'guest','Your role','sm'),tile(prof().epic||'Not connected','Epic Games','sm '+(epicOk()?'ok':'warn')),tile(db.teams.filter(isIn).length,'Your teams'),tile(up[0]?fmt(up[0].start):'—','Next tournament','sm'))); }
+
+/* ---- Teams list ---- */
+function renderTeams(){
+  const box=$('p-teams'); box.replaceChildren();
+  const name=h('input',{placeholder:'Team name',maxLength:24,'aria-label':'Team name'});
+  const size=h('select',{'aria-label':'Team size'},h('option',{value:2},'Duo (2v2)'),h('option',{value:3},'Trio (3v3)'));
+  box.append(h('div',{class:'pcard hl'},h('h2',{},'Create a team'),
+    h('p',{class:'muted'},'After creating, you can set everything up and invite players with a link.'),
+    h('div',{class:'prow'},name,size,btn('Create team',()=>{
+      const n=name.value.trim(); if(!n) return toast('Please enter a team name.');
+      const t={id:uid(),name:n,size:+size.value,tag:'',captain:ME.id,invite:uid(),members:[meMember()]};
+      db.teams.push(t); curTeam=t.id; save(); showTab('team'); scrollTo({top:0,behavior:'smooth'});
+    }))));
+  const list=visible();
+  box.append(h('h2',{},(staff()?'All teams':'Your teams')+' ('+list.length+')'));
+  if(!list.length) box.append(h('p',{class:'muted'},'No teams yet.'));
+  box.append(h('div',{class:'tgrid'},list.map(t=>h('div',{class:'pcard'},
+    h('h3',{},(t.tag?'['+t.tag+'] ':'')+t.name),
+    h('p',{class:'muted'},t.size+'v'+t.size+' · '+t.members.length+'/'+t.size+' players'),
+    h('div',{class:'members'},t.members.map(m=>h('span',{class:'pill'+(m.id===t.captain?' cap':'')},who(m),m.id===t.captain?' ★':''))),
+    h('div',{class:'prow'},btn('Manage',()=>manage(t)),
+      !isIn(t)&&t.members.length<t.size?btn('Join',()=>{t.members.push(meMember());save();},'ghost'):null,
+      staff()?btn('Delete',()=>delTeam(t),'danger'):null)))));
+}
+function delTeam(t){ if(!confirm('Delete team “'+t.name+'”?')) return;
+  db.teams=db.teams.filter(x=>x!==t); db.tours.forEach(o=>o.entries=o.entries.filter(e=>e.id!==t.id)); if(curTeam===t.id) curTeam=null; save(); }
+
+/* ---- Team page: overview, members, invite, settings ---- */
+function renderTeam(){
+  const box=$('p-team'); box.replaceChildren();
+  const list=visible();
+  if(!list.length){ box.append(h('div',{class:'pcard'},h('h2',{},'No team yet'),h('p',{class:'muted'},'Create a team or open an invite link. You will manage everything here.'),btn('Go to Teams',()=>showTab('teams')))); return; }
+  const t=list.find(x=>x.id===curTeam)||list[0]; curTeam=t.id;
+  const canMng=ME.id===t.captain||staff(), open=t.size-t.members.length;
+  if(list.length>1) box.append(h('div',{class:'prow',style:'margin:0 0 14px'},h('label',{},'Switch team',
+    h('select',{on:{change:e=>{curTeam=e.target.value;renderTeam();}}},list.map(x=>h('option',{value:x.id,selected:x.id===t.id},x.name))))));
+  const slots=h('div',{class:'slots'}); for(let i=0;i<t.size;i++){ const m=t.members[i]; slots.append(h('div',{class:'slot'+(m?' on':'')},m?[who(m),m.id===t.captain?' ★':'']:'+ Open slot')); }
+  box.append(h('div',{class:'phero'},h('div',{class:'kick'},t.size+'v'+t.size+' TEAM'),h('h2',{class:'teamname'},(t.tag?'['+t.tag+'] ':'')+t.name),slots));
+
+  const g=h('div',{class:'grid2'}); box.append(g);
+  // Members
+  g.append(h('div',{class:'pcard'},h('h2',{},'Members ('+t.members.length+'/'+t.size+')'),
+    t.members.map(m=>h('div',{class:'row'},h('span',{},who(m),m.id===t.captain?' ★ Captain':''),
+      h('span',{class:'prow',style:'margin:0'},
+        canMng&&m.id!==t.captain?btn('Make captain',()=>{t.captain=m.id;save();},'ghost'):null,
+        canMng&&m.id!==t.captain?btn('Kick',()=>{t.members=t.members.filter(x=>x!==m);save();},'danger'):null)))));
+  // Invite
+  const url=inviteUrl(t), inp=h('input',{class:'invite',readOnly:true,value:url,'aria-label':'Invite link'});
+  g.append(h('div',{class:'pcard hl'},h('h2',{},'Invite players'),
+    h('p',{class:'muted'},open>0?'Anyone with this link can join after signing in with Discord. '+open+' slot'+(open>1?'s':'')+' open.':'Your team is full. Free a slot to invite someone new.'),
+    inp,h('div',{class:'prow'},btn('Copy link',()=>copy(url,inp)),canMng?btn('New link',()=>{ if(confirm('The old link will stop working. Continue?')){t.invite=uid();save();toast('New invite link created.');} },'ghost'):null)));
+  // Settings
+  if(canMng){
+    const n=h('input',{value:t.name,maxLength:24}), tag=h('input',{value:t.tag,maxLength:5,placeholder:'TAG'});
+    const sz=h('select',{},[2,3].map(v=>h('option',{value:v,selected:v===t.size,disabled:v<t.members.length},v+'v'+v)));
+    g.append(h('div',{class:'pcard'},h('h2',{},'Team settings'),
+      h('div',{class:'prow'},h('label',{},'Team name',n),h('label',{},'Tag',tag),h('label',{},'Size',sz)),
+      h('div',{class:'prow'},btn('Save settings',()=>{ const v=n.value.trim(); if(!v) return toast('Team name can’t be empty.');
+        t.name=v; t.tag=tag.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''); t.size=+sz.value; save(); toast('Settings saved.'); }))));
+  }
+  // Tournaments
+  const entered=db.tours.filter(o=>o.entries.some(e=>e.id===t.id));
+  g.append(h('div',{class:'pcard'},h('h2',{},'Tournaments'),
+    entered.length?entered.map(o=>h('div',{class:'row'},h('b',{},o.name),h('span',{class:'muted'},fmt(o.start)))):h('p',{class:'muted'},'Not registered yet. Captains can sign up in the Tournaments tab.'),
+    btn('Browse tournaments',()=>showTab('tour'),'ghost')));
+  // Danger zone
+  g.append(h('div',{class:'pcard'},h('h2',{},'Danger zone'),h('div',{class:'prow'},
+    isIn(t)&&ME.id!==t.captain?btn('Leave team',()=>{t.members=t.members.filter(m=>m.id!==ME.id);save();},'ghost'):null,
+    canMng?btn('Delete team',()=>delTeam(t),'danger'):null,
+    !canMng&&!isIn(t)?h('span',{class:'muted'},'—'):null)));
+}
+
+/* ---- Tournaments ---- */
+const ELIG={all:'Everyone signed in',staff:'Staff (owner, admin, dev)',admin:'Admins & owners only',ids:'Specific Discord IDs only'};
+function eligible(t){ if(!ME) return false;
+  return t.elig==='all'||(t.elig==='staff'&&!!ME.role)||(t.elig==='admin'&&['owner','admin'].includes(ME.role))||(t.elig==='ids'&&t.ids.includes(ME.id)); }
+const myTeam=t=>db.teams.find(x=>x.captain===ME.id&&x.size===t.mode&&x.members.length===t.mode);
+const mineIn=(t,e)=>e.id===ME.id||db.teams.some(x=>x.id===e.id&&x.captain===ME.id);
+function renderTours(){
+  const box=$('p-tour'); box.replaceChildren();
+  if(isOwner()){
+    const f={name:h('input',{placeholder:'Tournament name',maxLength:40}),
+      start:h('input',{type:'datetime-local'}),
+      mode:h('select',{},h('option',{value:1},'1v1'),h('option',{value:2},'2v2'),h('option',{value:3},'3v3')),
+      prize:h('input',{placeholder:'e.g. €100 or 5000 V-Bucks',maxLength:40}),
+      elig:h('select',{},Object.entries(ELIG).map(([k,v])=>h('option',{value:k},v))),
+      ids:h('input',{placeholder:'Discord IDs, separated by comma',hidden:true})};
+    f.elig.addEventListener('change',()=>f.ids.hidden=f.elig.value!=='ids');
+    const L=(t,el)=>h('label',{},t,el);
+    box.append(h('div',{class:'pcard hl'},h('h2',{},'Create a tournament (owner)'),
+      h('div',{class:'prow'},L('Name',f.name),L('Start',f.start),L('Mode',f.mode),L('Prize pool',f.prize),L('Who can join',f.elig)),
+      h('div',{class:'prow'},f.ids),
+      h('div',{class:'prow'},btn('Create tournament',()=>{
+        const n=f.name.value.trim();
+        if(!n||!f.start.value) return toast('Name and start time are required.');
+        const ids=f.ids.value.split(/[\s,;]+/).filter(Boolean);
+        if(f.elig.value==='ids'&&!ids.length) return toast('Please enter at least one Discord ID.');
+        db.tours.push({id:uid(),name:n,start:new Date(f.start.value).getTime(),mode:+f.mode.value,prize:f.prize.value.trim()||'—',elig:f.elig.value,ids,entries:[]}); save();
+      }))));
+  }
+  box.append(h('h2',{},'Tournaments'));
+  if(!db.tours.length) box.append(h('p',{class:'muted'},'No tournaments yet.'));
+  box.append(h('div',{class:'tgrid'},[...db.tours].sort((a,b)=>a.start-b.start).map(t=>{
+    const started=t.start<=Date.now(), joined=t.entries.some(e=>mineIn(t,e)), ok=eligible(t);
+    return h('div',{class:'pcard'},
+      h('h3',{},t.name+' ',h('span',{class:'pill'},t.mode+'v'+t.mode),' ',h('span',{class:'pill'},started?'Started':'Upcoming')),
+      h('p',{class:'muted'},'Start: '+fmt(t.start)+' · Prize pool: '+t.prize+' · Eligible: '+ELIG[t.elig]+' · Entries: '+t.entries.length),
+      t.entries.length?h('div',{class:'members'},t.entries.map(e=>h('span',{class:'pill'},e.label))):null,
+      h('div',{class:'prow'},
+        !joined&&!started?btn('Register',()=>{
+          if(!ok) return toast('You are not eligible for this tournament.');
+          if(t.mode===1) t.entries.push({id:ME.id,label:myName()});
+          else { const tm=myTeam(t); if(!tm) return toast('Register as captain of a full '+t.mode+'-player team.'); t.entries.push({id:tm.id,label:tm.name}); }
+          save(); }):null,
+        joined&&!started?btn('Withdraw',()=>{t.entries=t.entries.filter(e=>!mineIn(t,e));save();},'ghost'):null,
+        isOwner()?btn('Delete',()=>{ if(confirm('Delete tournament “'+t.name+'”?')){db.tours=db.tours.filter(x=>x!==t);save();} },'danger'):null));
+  })));
+}
+
+/* ---- Profile: linked accounts + edit profile ---- */
+const ico=(d,eo)=>{ const NS='http://www.w3.org/2000/svg', s=document.createElementNS(NS,'svg'), p=document.createElementNS(NS,'path'); s.setAttribute('viewBox','0 0 24 24'); p.setAttribute('d',d); if(eo) p.setAttribute('fill-rule','evenodd'); s.append(p); return s; };
+const TW='M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z';
+const EP='M4 2h16v14.5L12 22l-8-5.5V2Zm4 4v3h5V6H8Zm0 5v3h5v-3H8Zm0 5v1.5h5V16H8Z';
+function renderProfile(){
+  const box=$('p-prof'), p=prof(); box.replaceChildren();
+  if(!epicOk()) box.append(h('div',{class:'onboard'},h('div',{class:'kick'},'ONE LAST STEP'),h('h2',{},'Connect your Epic Games account'),
+    h('p',{class:'muted'},'Your Epic account is required to play. Connect it below to unlock Matchmaking, Teams and Tournaments – it only takes a few seconds.'),
+    h('div',{class:'prow'},h('button',{type:'button',class:'btn',on:{click:()=>connect('epic')}},'Connect Epic Games'))));
+  const acct=(kind,title,desc,idKey,nameKey,url)=>{
+    const id=p[idKey], nm=p[nameKey], off=kind==='twitch'&&!TWITCH_CLIENT_ID;
+    const drop=()=>{ if(kind==='epic'&&!confirm('Disconnect Epic? You can’t play until you reconnect.')) return;
+      db.profiles[ME.id]=Object.assign({},prof(),{[idKey]:'',[nameKey]:''}); save(); };
+    return h('div',{class:'pcard acct '+kind+(id?' on':'')},
+      h('div',{class:'prow',style:'margin:0'},h('div',{class:'logo'},ico(kind==='twitch'?TW:EP,kind==='epic')),
+        h('div',{},h('h2',{style:'margin:0'},title),h('div',{class:'muted'},desc))),
+      id?h('div',{class:'prow'},h('span',{class:'chip ok'},'✓ Connected'),url?h('a',{href:url(nm),target:'_blank',rel:'noopener'},nm):h('b',{},nm),
+          off?null:btn('Reconnect',()=>connect(kind),'ghost'),btn('Disconnect',drop,'danger'))
+        :h('div',{class:'prow'},h('span',{class:'chip'},kind==='epic'?'Required to play':'Optional'),
+          h('button',{type:'button',class:'btn',disabled:off,on:{click:()=>connect(kind)}},off?'Coming soon':'Connect '+title)));
+  };
+  box.append(h('div',{class:'grid2'},acct('epic','Epic Games','Verified through Epic. Needed to play.','epicId','epic'),
+    acct('twitch','Twitch','Show your channel on your profile.','twitchId','twitch',v=>'https://twitch.tv/'+v)));
+  const name=h('input',{value:p.name||ME.name,maxLength:32}), bio=h('input',{value:p.bio||'',maxLength:140,placeholder:'Short bio'});
+  box.append(h('div',{class:'pcard',style:'margin-top:16px'},h('h2',{},'Edit profile'),
+    h('div',{class:'prow'},h('img',{src:$('avatar').src,alt:'',width:64,height:64,style:'border-radius:50%'}),
+      h('div',{},h('b',{},ME.name),h('div',{class:'muted'},'Discord ID '+ME.id+' · '+(ME.role||'guest')))),
+    h('div',{class:'prow'},h('label',{},'Display name',name),h('label',{},'Bio',bio)),
+    h('div',{class:'prow'},btn('Save profile',()=>{ const n=name.value.trim(); if(!n) return toast('Display name can’t be empty.');
+      db.profiles[ME.id]=Object.assign({},prof(),{name:n,bio:bio.value.trim()}); save(); toast('Profile saved.'); }))));
+}
+function renderSide(){
+  const ok=epicOk(), av=ME.avatar?`https://cdn.discordapp.com/avatars/${ME.id}/${ME.avatar}.png?size=96`:'https://cdn.discordapp.com/embed/avatars/0.png';
+  $('sideUser').replaceChildren(h('img',{class:'pav sm',src:av,alt:''}),h('div',{},h('b',{},myName()),h('span',{class:'muted'},ME.role||'guest')));
+  document.querySelectorAll('#play .ptabs button').forEach(b=>{ const pr=b.dataset.t==='prof'; b.classList.toggle('locked',!pr&&!ok); b.classList.toggle('todo',pr&&!ok); });
+}
+window.arenaLink=(kind,id,name)=>{ db.profiles[ME.id]=Object.assign({},prof(),kind==='twitch'?{twitchId:id,twitch:name}:{epicId:id,epic:name}); pendingTab='prof'; save(); toast((kind==='epic'?'Epic Games':'Twitch')+' connected!'); };
+
+function render(){ if(!ME||!hasAccess()) return; renderHero(); renderTeams(); renderTeam(); renderTours(); renderProfile(); renderSide(); }
+const po=window.playOpen;
+window.playOpen=()=>{
+  const isJ=location.hash.startsWith('#join=');
+  if(isJ&&ME){ po(); $('pdeny').hidden=true; $('papp').hidden=true; $('pjoin').hidden=false; renderJoin(joinTok()); return; }
+  $('pjoin').hidden=true; po();
+  $('pdenyH').textContent=isJ?'Team invite':'Staff only';
+  if(isJ&&!ME) $('pdenyTxt').textContent='Sign in with Discord to see and accept your team invite.';
+  render();
+  if(pendingTab&&hasAccess()){ showTab(pendingTab); pendingTab=null; }
+  else if(hasAccess()&&!epicOk()) showTab('prof');
+};
+})();
+
+initDiscord();
+</script>
+</body>
+</html>
